@@ -1,0 +1,57 @@
+yaml
+# Fabrica la app de Android (APK) de La Chamba cada vez que subes cambios,
+# y la deja lista para descargar en la sección "Releases" del repositorio.
+name: Fabricar APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el proyecto
+        uses: actions/checkout@v5
+
+      - name: Acomodar la carpeta de Android
+        run: if [ -d Android ] && [ ! -d android ]; then mv Android android; fi
+
+      - name: Preparar Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Instalar Capacitor
+        run: npm install
+
+      - name: Copiar el juego a la app
+        run: npx cap sync android
+
+      - name: Compilar el APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug -Pvc=${{ github.run_number }} --no-daemon
+
+      - name: Renombrar
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk LaChamba.apk
+
+      - name: Publicar el APK para descargar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete apk --yes --cleanup-tag || true
+          gh release create apk LaChamba.apk \
+            --target "${{ github.sha }}" \
+            --title "La Chamba para Android" \
+            --notes "Versión 1.0.${{ github.run_number }}. Descarga LaChamba.apk en tu celular Andr
