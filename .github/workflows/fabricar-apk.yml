@@ -1,4 +1,3 @@
-yaml
 # Fabrica la app de Android (APK) de La Chamba cada vez que subes cambios,
 # y la deja lista para descargar en la sección "Releases" del repositorio.
 name: Fabricar APK
@@ -54,4 +53,4 @@ jobs:
           gh release create apk LaChamba.apk \
             --target "${{ github.sha }}" \
             --title "La Chamba para Android" \
-            --notes "Versión 1.0.${{ github.run_number }}. Descarga LaChamba.apk en tu celular Andr
+            --notes "Versión 1.0.${{ github.run_number }}. Descarga LaChamba.apk en tu celular Android e instálalo."
