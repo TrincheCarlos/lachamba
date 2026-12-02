@@ -1,0 +1,14 @@
+{
+  "name": "la-chamba",
+  "version": "1.0.0",
+  "private": true,
+  "description": "La Chamba - el videojuego de la Charlon. By Trinche Carlos",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/core": "^8.6.3"
+  }
+}

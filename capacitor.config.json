@@ -1,0 +1,6 @@
+{
+  "appId": "com.trinchecarlos.lachamba",
+  "appName": "La Chamba",
+  "webDir": "docs",
+  "android": { "backgroundColor": "#f6e7c8" }
+}
